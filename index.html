@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>간단하게 알아보는 나의 MBTI</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+            hand: ['Gowun Dodum', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+    .custom-checkbox:checked + div {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .custom-checkbox:checked + div .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .check-icon {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-full pb-20 flex flex-col justify-between">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
+          <i class="fa-solid fa-[#mbti] fa-brain"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">간단하게 알아보는 나의 MBTI</h1>
+          <p class="text-xs text-slate-500">지오상니 학습지 기반 온디바이스 MBTI 자가진단</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 text-sm">
+        <button onclick="scrollToSection('sec-info')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">
+          <i class="fa-solid fa-user-pen mr-1"></i> 인적사항
+        </button>
+        <button onclick="scrollToSection('sec-questions')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">
+          <i class="fa-solid fa-list-check mr-1"></i> 검사 문항
+        </button>
+        <button onclick="resetAllForm()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-rose-50 text-rose-600 hover:border-rose-300 font-medium transition">
+          <i class="fa-solid fa-rotate-right mr-1"></i> 초기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 w-full space-y-6">
+
+    <!-- Top Banner & School Info Card -->
+    <section id="sec-info" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-shadow-none">
+      <div class="border-b border-slate-100 pb-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full mb-1">셀프 성향 진단지</span>
+          <h2 class="text-2xl font-black text-slate-800 tracking-tight">간단하게 알아보는 나의 MBTI</h2>
+        </div>
+        <div class="text-xs text-slate-500 bg-amber-50 border border-amber-200 p-2.5 rounded-xl flex items-start space-x-2 max-w-md">
+          <i class="fa-solid fa-circle-info text-amber-500 text-sm mt-0.5 shrink-0"></i>
+          <span>간단하게 알아보는 간이 MBTI이므로 100% 신뢰할 수는 없지만 나의 성향을 재미있게 알아볼 수 있습니다. 내 성향에 맞다고 생각하는 항목에 체크해보세요!</span>
+        </div>
+      </div>
+
+      <!-- Student Input Form -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">학년</label>
+          <input type="text" id="grade" placeholder="예: 1" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">반</label>
+          <input type="text" id="classNum" placeholder="예: 3" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">번</label>
+          <input type="text" id="studentNum" placeholder="예: 15" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">이름</label>
+          <input type="text" id="studentName" placeholder="성함 입력" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition font-medium">
+        </div>
+      </div>
+    </section>
+
+    <!-- Dimension Jump Nav -->
+    <div id="sec-questions" class="flex flex-wrap gap-2 no-print">
+      <a href="#dimension-EI" class="flex-1 min-w-[120px] bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 p-3 rounded-xl text-center shadow-xs transition group">
+        <span class="text-xs text-slate-400 group-hover:text-indigo-500 font-medium">에너지 방향</span>
+        <div class="text-base font-bold text-slate-800 group-hover:text-indigo-600">E vs I</div>
+      </a>
+      <a href="#dimension-SN" class="flex-1 min-w-[120px] bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 p-3 rounded-xl text-center shadow-xs transition group">
+        <span class="text-xs text-slate-400 group-hover:text-emerald-500 font-medium">인식 기능</span>
+        <div class="text-base font-bold text-slate-800 group-hover:text-emerald-600">S vs N</div>
+      </a>
+      <a href="#dimension-TF" class="flex-1 min-w-[120px] bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 p-3 rounded-xl text-center shadow-xs transition group">
+        <span class="text-xs text-slate-400 group-hover:text-amber-500 font-medium">판단 기능</span>
+        <div class="text-base font-bold text-slate-800 group-hover:text-amber-600">T vs F</div>
+      </a>
+      <a href="#dimension-JP" class="flex-1 min-w-[120px] bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-300 p-3 rounded-xl text-center shadow-xs transition group">
+        <span class="text-xs text-slate-400 group-hover:text-purple-500 font-medium">생활 양식</span>
+        <div class="text-base font-bold text-slate-800 group-hover:text-purple-600">J vs P</div>
+      </a>
+    </div>
+
+    <!-- QUESTIONS FORM -->
+    <form id="mbtiForm" onchange="updateLiveScores()" class="space-y-8">
+
+      <!-- SECTION 1: E vs I -->
+      <section id="dimension-EI" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-shadow-none">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg">1</span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">E (외향) OR I (내향)</h3>
+              <p class="text-xs text-slate-500">에너지를 얻는 방식과 사교 활동 성향</p>
+            </div>
+          </div>
+          <div class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+            E: <span id="count-E">0</span>점 | I: <span id="count-I">0</span>점
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- E Items -->
+          <div class="bg-indigo-50/40 border border-indigo-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-indigo-100">
+              <span class="font-bold text-indigo-900 text-sm flex items-center">
+                <i class="fa-solid fa-bolt mr-2 text-indigo-500"></i> [ E ] 외향 성향
+              </span>
+              <span class="text-xs font-semibold text-indigo-600">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="E" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5 peer-checked:bg-indigo-600 peer-checked:border-indigo-600">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 일반적으로 사교적이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="E" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 다른사람들과 시간을 보내면서 에너지를 얻는다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="E" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 먼저 말을 하고 생각을 하는 편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="E" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 행동으로 실천하는 것이 빠르다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="E" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 친구들과 함께 공부하면 잘된다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="E" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 나의 생각과 느낌을 말로 표현하는 것이 편하다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="E" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 처음 보는 사람들에게 내가 먼저 말을 걸어보는 편이다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- I Items -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
+              <span class="font-bold text-slate-800 text-sm flex items-center">
+                <i class="fa-solid fa-leaf mr-2 text-slate-500"></i> [ I ] 내향 성향
+              </span>
+              <span class="text-xs font-semibold text-slate-500">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="I" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 대체적으로 조용하다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="I" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 혼자서 시간을 보내면서 에너지를 얻는다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="I" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 먼저 생각을 하고 말을 하는 편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="I" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 실행하는데 시간이 걸리는 편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="I" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 나 혼자 공부하면 더 잘 된다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="I" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 나의 생각과 느낌을 글로 표현하는 것이 편하다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="I" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-indigo-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-indigo-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 처음 보는 사람을 만나면 다른 사람이 나에게 먼저 말을 걸어주는 편이다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: S vs N -->
+      <section id="dimension-SN" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-shadow-none">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">2</span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">S (감각) OR N (직관)</h3>
+              <p class="text-xs text-slate-500">정보 수집과 인식 처리의 우선순위</p>
+            </div>
+          </div>
+          <div class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">
+            S: <span id="count-S">0</span>점 | N: <span id="count-N">0</span>점
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- S Items -->
+          <div class="bg-emerald-50/40 border border-emerald-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-100">
+              <span class="font-bold text-emerald-900 text-sm flex items-center">
+                <i class="fa-solid fa-eye mr-2 text-emerald-500"></i> [ S ] 감각 성향
+              </span>
+              <span class="text-xs font-semibold text-emerald-600">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="S" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-emerald-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-emerald-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 사실, 실제인물에 대한 책을 좋아한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="S" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-emerald-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-emerald-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 현재에 최선을 다하는 것이 중요하다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="S" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-emerald-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-emerald-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 좋아하는 책은 읽은 것이라도 또 읽는다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="S" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-emerald-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-emerald-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 부지런하고 성실하다는 이야기를 듣는편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="S" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-emerald-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-emerald-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 선생님이 가르쳐 주신 방법대로 공부한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="S" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-emerald-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-emerald-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 어려운 일에 부딪히면 하던 일을 잘 못한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="S" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-emerald-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-emerald-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 세부사항에 집중한다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- N Items -->
+          <div class="bg-teal-50/40 border border-teal-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-teal-100">
+              <span class="font-bold text-teal-900 text-sm flex items-center">
+                <i class="fa-solid fa-lightbulb mr-2 text-teal-500"></i> [ N ] 직관 성향
+              </span>
+              <span class="text-xs font-semibold text-teal-600">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="N" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-teal-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-teal-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 상상으로 지어낸 이야기를 좋아한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="N" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-teal-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-teal-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 미래에 대한 꿈을 갖는 것이 중요하다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="N" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-teal-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-teal-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 새로운 다른 책을 읽는 것이 재밌다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="N" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-teal-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-teal-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 기발하고 엉뚱하다는 이야기를 듣는편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="N" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-teal-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-teal-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 나 스스로 나만의 방법을 찾아 공부한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="N" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-teal-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-teal-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 어려운 일에 부딪히면 도전심이 생긴다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="N" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-teal-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-teal-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 큰 그림을 그린다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: T vs F -->
+      <section id="dimension-TF" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-shadow-none">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">3</span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">T (사고) OR F (감정)</h3>
+              <p class="text-xs text-slate-500">의사결정과 관계 형성 시 판단 기준</p>
+            </div>
+          </div>
+          <div class="text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1 rounded-full">
+            T: <span id="count-T">0</span>점 | F: <span id="count-F">0</span>점
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- T Items -->
+          <div class="bg-amber-50/40 border border-amber-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-100">
+              <span class="font-bold text-amber-900 text-sm flex items-center">
+                <i class="fa-solid fa-scale-balanced mr-2 text-amber-500"></i> [ T ] 사고 성향
+              </span>
+              <span class="text-xs font-semibold text-amber-600">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="T" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-amber-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-amber-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 논리에 의해 의사결정을 한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="T" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-amber-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-amber-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 불공평한 것이 나쁘다고 생각한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="T" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-amber-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-amber-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 우리편이 지면 다음번에 이기도록 계획한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="T" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-amber-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-amber-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 친구의 잘못된 점은 지적해주는 편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="T" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-amber-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-amber-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 똑똑한 사람으로 인정 받고 싶다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="T" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-amber-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-amber-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 벌칙을 받을 때는 규칙적으로 정확히 받아야한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="T" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-amber-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-amber-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 친구들에게 공부 잘하는 실력있는 학생이고 싶다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- F Items -->
+          <div class="bg-rose-50/40 border border-rose-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-rose-100">
+              <span class="font-bold text-rose-900 text-sm flex items-center">
+                <i class="fa-solid fa-heart mr-2 text-rose-500"></i> [ F ] 감정 성향
+              </span>
+              <span class="text-xs font-semibold text-rose-600">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="F" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-rose-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-rose-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 가치에 기준을 두고 의사결정을 한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="F" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-rose-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-rose-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 타인의 마음에 상처주는 것이 나쁘다고 생각한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="F" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-rose-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-rose-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 우리편이 지면 "다음에 이기면 돼"라고 격려한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="F" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-rose-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-rose-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 친구의 잘못된 점은 상처될까봐 말을 하지않는다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="F" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-rose-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-rose-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 따뜻한 사람으로 인정 받고 싶다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="F" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-rose-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-rose-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 벌칙을 받을 때는 상황, 사정을 고려해야 한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="F" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-rose-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-rose-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 친구들에게 인기있는 학생이 되고 싶다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: J vs P -->
+      <section id="dimension-JP" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-shadow-none">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">4</span>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">J (판단) OR P (인식)</h3>
+              <p class="text-xs text-slate-500">라이프 스타일 및 태도의 차이</p>
+            </div>
+          </div>
+          <div class="text-xs font-semibold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+            J: <span id="count-J">0</span>점 | P: <span id="count-P">0</span>점
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- J Items -->
+          <div class="bg-purple-50/40 border border-purple-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-purple-100">
+              <span class="font-bold text-purple-900 text-sm flex items-center">
+                <i class="fa-solid fa-calendar-check mr-2 text-purple-500"></i> [ J ] 판단 성향
+              </span>
+              <span class="text-xs font-semibold text-purple-600">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="J" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-purple-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-purple-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 내 방은 항상 정리정돈 되어있다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="J" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-purple-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-purple-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 나는 일기장이나 과제물을 잘 챙긴다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="J" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-purple-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-purple-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 나는 일을 계획적으로 해내는 편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="J" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-purple-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-purple-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 자신의 삶이 잘 통제되고 있는 것을 좋아한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="J" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-purple-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-purple-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 내가 해야할 일을 먼저 하고 놀다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="J" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-purple-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-purple-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 게임 규칙은 절대로 바뀌면 안된다고 생각한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="J" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-purple-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-purple-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 약속이 있으면 미리 가는 길을 검색해본다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- P Items -->
+          <div class="bg-fuchsia-50/40 border border-fuchsia-100 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-fuchsia-100">
+              <span class="font-bold text-fuchsia-900 text-sm flex items-center">
+                <i class="fa-solid fa-compass mr-2 text-fuchsia-500"></i> [ P ] 인식 성향
+              </span>
+              <span class="text-xs font-semibold text-fuchsia-600">7개 문항</span>
+            </div>
+            <div class="space-y-2">
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="P" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-fuchsia-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-fuchsia-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">1. 내 방은 정리정돈 보다는 흐트러져있다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="P" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-fuchsia-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-fuchsia-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">2. 나는 일기장이나 과제를 잘 챙기기 힘들다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="P" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-fuchsia-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-fuchsia-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">3. 나는 일을 그때 그때 해내는 편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="P" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-fuchsia-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-fuchsia-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">4. 인생은 되어가는대로 단순하게 생각한다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="P" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-fuchsia-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-fuchsia-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">5. 내가 할 수 있는 일이라면 놀고 하는 편이다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="P" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-fuchsia-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-fuchsia-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">6. 게임 규칙은 경우에 따라 바뀔 수 있다.</span>
+                </div>
+              </label>
+
+              <label class="block relative cursor-pointer select-none">
+                <input type="checkbox" name="P" value="1" class="peer hidden custom-checkbox">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start space-x-3 hover:border-fuchsia-300 transition">
+                  <div class="w-5 h-5 rounded border border-slate-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-fuchsia-600 check-icon opacity-0"></i>
+                  </div>
+                  <span class="text-sm text-slate-700 leading-snug">7. 약속이 있으면 일단 나가서 가는 길을 생각한다.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="pt-4 no-print">
+        <button type="button" onclick="calculateMBTI()" class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-xl hover:opacity-95 transition transform active:scale-[0.99] flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-square-poll-vertical text-xl"></i>
+          <span>내 MBTI 진단 결과 보기</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- RESULT PANEL -->
+    <section id="result-section" class="hidden space-y-6">
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute -right-10 -top-10 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 text-center space-y-4">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 text-xs font-semibold">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>진단 완료</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-pink-200 to-indigo-200" id="result-mbti-title">
+            -- -- -- --
+          </h2>
+
+          <p class="text-lg font-medium text-indigo-100 max-w-xl mx-auto" id="result-mbti-nickname">
+            성향을 분석 중입니다...
+          </p>
+
+          <div id="student-tag" class="text-xs text-slate-300 pt-2 border-t border-slate-700/60 inline-block px-4"></div>
+        </div>
+      </div>
+
+      <!-- Detailed Analysis Grid -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6 print-shadow-none">
+        <h3 class="text-lg font-bold text-slate-800 flex items-center">
+          <i class="fa-solid fa-chart-bar text-indigo-600 mr-2"></i> 지표별 득점 비교 분석
+        </h3>
+
+        <div class="space-y-4">
+          <!-- E vs I Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-indigo-600">외향 (E): <span id="bar-score-E">0</span>점</span>
+              <span class="text-slate-500">에너지 방향</span>
+              <span class="text-slate-600">내향 (I): <span id="bar-score-I">0</span>점</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+              <div id="bar-fill-E" class="bg-indigo-600 h-full transition-all duration-500" style="width: 50%;"></div>
+              <div id="bar-fill-I" class="bg-slate-400 h-full transition-all duration-500" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <!-- S vs N Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-emerald-600">감각 (S): <span id="bar-score-S">0</span>점</span>
+              <span class="text-slate-500">인식 방식</span>
+              <span class="text-teal-600">직관 (N): <span id="bar-score-N">0</span>점</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+              <div id="bar-fill-S" class="bg-emerald-500 h-full transition-all duration-500" style="width: 50%;"></div>
+              <div id="bar-fill-N" class="bg-teal-500 h-full transition-all duration-500" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <!-- T vs F Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-amber-600">사고 (T): <span id="bar-score-T">0</span>점</span>
+              <span class="text-slate-500">판단 기준</span>
+              <span class="text-rose-600">감정 (F): <span id="bar-score-F">0</span>점</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+              <div id="bar-fill-T" class="bg-amber-500 h-full transition-all duration-500" style="width: 50%;"></div>
+              <div id="bar-fill-F" class="bg-rose-500 h-full transition-all duration-500" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <!-- J vs P Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-purple-600">판단 (J): <span id="bar-score-J">0</span>점</span>
+              <span class="text-slate-500">생활 양식</span>
+              <span class="text-fuchsia-600">인식 (P): <span id="bar-score-P">0</span>점</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+              <div id="bar-fill-J" class="bg-purple-600 h-full transition-all duration-500" style="width: 50%;"></div>
+              <div id="bar-fill-P" class="bg-fuchsia-500 h-full transition-all duration-500" style="width: 50%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Detail Box -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4 print-shadow-none" id="mbti-detail-box">
+        <h3 class="text-lg font-bold text-slate-800 flex items-center">
+          <i class="fa-solid fa-address-card text-indigo-600 mr-2"></i> 성향 및 추천 공부법 요약
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+            <h4 class="font-bold text-indigo-900 text-sm mb-2 flex items-center">
+              <i class="fa-solid fa-star text-amber-500 mr-1.5"></i> 대표적 핵심 특징
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed" id="type-traits">--</p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+            <h4 class="font-bold text-indigo-900 text-sm mb-2 flex items-center">
+              <i class="fa-solid fa-graduation-cap text-indigo-600 mr-1.5"></i> 맞춤 공부 & 학교 생활 팁
+            </h4>
+            <p class="text-sm text-slate-600 leading-relaxed" id="type-study-tip">--</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <button onclick="window.print()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-medium text-sm rounded-xl transition flex items-center space-x-2">
+          <i class="fa-solid fa-print"></i>
+          <span>결과 인쇄 / PDF 저장</span>
+        </button>
+
+        <button onclick="copyResultSummary()" class="px-5 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium text-sm rounded-xl transition flex items-center space-x-2 border border-indigo-200">
+          <i class="fa-solid fa-copy"></i>
+          <span>결과 요약 복사하기</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Score Bar -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 py-2.5 px-4 z-20 no-print shadow-lg">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3 sm:space-x-6 text-xs sm:text-sm font-semibold">
+        <span class="text-slate-500 hidden sm:inline"><i class="fa-solid fa-calculator text-indigo-500 mr-1"></i>실시간 체크:</span>
+        <span class="text-indigo-600">E: <span id="float-E">0</span> vs I: <span id="float-I">0</span></span>
+        <span class="text-emerald-600">S: <span id="float-S">0</span> vs N: <span id="float-N">0</span></span>
+        <span class="text-amber-600">T: <span id="float-T">0</span> vs F: <span id="float-F">0</span></span>
+        <span class="text-purple-600">J: <span id="float-J">0</span> vs P: <span id="float-P">0</span></span>
+      </div>
+      <button onclick="calculateMBTI()" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-lg transition shadow-xs">
+        결과보기
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 mt-12">
+    <p>© 지오상니 간이 MBTI 검사지 기반 | 학습용 무료 자가진단 웹앱</p>
+  </footer>
+
+  <script>
+    /* MBTI Profiles Dictionary for 16 Personalities */
+    const mbtiProfiles = {
+      "ISTJ": {
+        nickname: "청렴결백한 논리주의자 (소금형)",
+        traits: "책임감이 강하고 현실적입니다. 규칙을 잘 지키며 철저하고 계획적으로 일 처리를 해내는 정직한 성향입니다.",
+        studyTip: "정리된 노트와 차근차근 계획된 일정표대로 조용하게 공부할 때 집중력이 극대화됩니다."
+      },
+      "ISFJ": {
+        nickname: "용감한 수호자 (권력형)",
+        traits: "차분하고 헌신적이며 배려심이 많습니다. 다른 사람의 감정에 민감하고 맡은 일에 성실함과 책임감을 보여줍니다.",
+        studyTip: "친근하고 인정 넘치는 스터디 그룹이나 명확한 지침이 주어진 환경에서 안정을 느낍니다."
+      },
+      "INFJ": {
+        nickname: "선의의 옹호자 (예언자형)",
+        traits: "통찰력이 뛰어나며 깊은 사색을 즐깁니다. 자신의 가치관에 따라 세상을 더 좋게 만들려는 이상주의자입니다.",
+        studyTip: "원리와 개념을 깊이 있게 이해하는 질문 중심의 자기주도적 학습에 강점이 있습니다."
+      },
+      "INTJ": {
+        nickname: "용의주도한 전략가 (과학자형)",
+        traits: "독창적이며 논리적인 생각을 지녔습니다. 목표를 이루기 위한 체계적인 전략 수립에 탁월합니다.",
+        studyTip: "큰 그림과 체계를 이해한 후 혼자서 집중적으로 탐구하는 독학 방식이 효과적입니다."
+      },
+      "ISTP": {
+        nickname: "만능 재주꾼 (백과사전형)",
+        traits: "조용하지만 관찰력이 뛰어나며 도구나 기계 사용에 탁월합니다. 객관적이고 융통성 있게 문제에 대처합니다.",
+        studyTip: "직접 실험하거나 실습하는 체험형 학습, 필요한 핵심만 다루는 유연한 공부 방식이 적합합니다."
+      },
+      "ISFP": {
+        nickname: "호기심 많은 예술가 (성인군자형)",
+        traits: "온화하고 겸손하며 정이 많습니다. 자신만의 감각과 예술적 감수성으로 순간의 삶을 즐깁니다.",
+        studyTip: "압박감이 적고 자율성이 보장된 쾌적한 환경에서 마음의 안정을 찾고 효율이 올라갑니다."
+      },
+      "INFP": {
+        nickname: "열정적인 중재자 (잔다르크형)",
+        traits: "이상주의적이고 성실하며 창의적입니다. 내면의 신념과 타인과의 진정한 교감을 중요하게 여깁니다.",
+        studyTip: "자신의 흥미와 가치관에 와닿는 주제를 다룰 때 뛰어난 집중력과 과제 몰입도를 발휘합니다."
+      },
+      "INTP": {
+        nickname: "논리적인 사색가 (아이디어형)",
+        traits: "지적 호기심이 왕성하며 원리와 논리 분석을 즐깁니다. 새로운 문제 해결책을 찾는 탐구자입니다.",
+        studyTip: "원인을 규명하고 자유롭게 질문하며 개념의 구조를 파헤치는 학습법이 잘 맞습니다."
+      },
+      "ESTP": {
+        nickname: "모험을 즐기는 사업가 (수완가형)",
+        traits: "활동적이고 현실적이며 순간의 대응 능력이 탁월합니다. 명확하고 실제적인 결과를 선호합니다.",
+        studyTip: "지루한 이론보다는 토론, 퀴즈, 문제 풀이 중심의 활동적 스터디가 성적 향상에 좋습니다."
+      },
+      "ESFP": {
+        nickname: "자유로운 영혼의 연예인 (사교형)",
+        traits: "밝고 친근하며 사교적입니다. 주위 사람들에게 즐거움을 주고 현실의 즐거움을 중시합니다.",
+        studyTip: "친구들과 함께 질문을 주고받는 시끌벅적한 그룹 스터디가 지루함을 없애줍니다."
+      },
+      "ENFP": {
+        nickname: "재발견의 활동가 (스파크형)",
+        traits: "열정적이고 열린 마음을 지닌 창의파입니다. 상상력이 풍부하며 타인에게 긍정적 에너지를 줍니다.",
+        studyTip: "다양한 주제를 넘나들며 창의적으로 과제를 해결하는 프로젝트형 공부에 두각을 나타냅니다."
+      },
+      "ENTP": {
+        nickname: "뜨거운 논쟁을 즐기는 변론가 (발명가형)",
+        traits: "지적 도전을 즐기며 기발한 아이디어가 넘쳐납니다. 솔직하고 솔선수범하며 문제해결력이 좋습니다.",
+        studyTip: "토론, 찬반 논쟁, 모의 거절 등 도전 욕구를 자극하는 공부 환경이 유리합니다."
+      },
+      "ESTJ": {
+        nickname: "엄격한 관리자 (사업가형)",
+        traits: "체계적이고 리더십이 있으며 매우 실용적입니다. 명확한 규칙과 사실에 근거하여 목표를 완수합니다.",
+        studyTip: "구체적인 타임라인 설정과 일일 과제 체크리스트를 활용한 정석 공부법이 최고의 효과를 냅니다."
+      },
+      "ESFJ": {
+        nickname: "사교적인 외교관 (친선도모형)",
+        traits: "친절하고 사교적이며 타인을 돕는 일에 기쁨을 느낍니다. 조화와 협력을 중시하는 주동자입니다.",
+        studyTip: "서로 격려하고 칭찬해 주는 훈훈한 학습 분위기와 스터디 멘토링 활동이 도움이 됩니다."
+      },
+      "ENFJ": {
+        nickname: "정의로운 사회운동가 (언변능숙형)",
+        traits: "카리스마와 열정을 겸비한 리더입니다. 타인의 성장을 돕고 공동체의 발전을 이끌어 냅니다.",
+        studyTip: "스터디 그룹의 장을 맡아 친구들에게 개념을 설명해 주는 '가르치기 공부법'이 매우 잘 맞습니다."
+      },
+      "ENTJ": {
+        nickname: "대담한 통치자 (지도자형)",
+        traits: "철저한 계획성과 강한 추진력을 지녔습니다. 장기적인 비전을 설정하고 이끌어 나가는 장군 타입입니다.",
+        studyTip: "명확한 목표 대학/점수를 설정하고 전략적으로 과목별 스케줄을 운영할 때 성과가 극대화됩니다."
+      }
+    };
+
+    function getCheckedCount(name) {
+      return document.querySelectorAll(`input[name="${name}"]:checked`).length;
+    }
+
+    function updateLiveScores() {
+      const e = getCheckedCount('E');
+      const i = getCheckedCount('I');
+      const s = getCheckedCount('S');
+      const n = getCheckedCount('N');
+      const t = getCheckedCount('T');
+      const f = getCheckedCount('F');
+      const j = getCheckedCount('J');
+      const p = getCheckedCount('P');
+
+      // Update Section Header Badges
+      document.getElementById('count-E').innerText = e;
+      document.getElementById('count-I').innerText = i;
+      document.getElementById('count-S').innerText = s;
+      document.getElementById('count-N').innerText = n;
+      document.getElementById('count-T').innerText = t;
+      document.getElementById('count-F').innerText = f;
+      document.getElementById('count-J').innerText = j;
+      document.getElementById('count-P').innerText = p;
+
+      // Update Floating Bottom Bar
+      document.getElementById('float-E').innerText = e;
+      document.getElementById('float-I').innerText = i;
+      document.getElementById('float-S').innerText = s;
+      document.getElementById('float-N').innerText = n;
+      document.getElementById('float-T').innerText = t;
+      document.getElementById('float-F').innerText = f;
+      document.getElementById('float-J').innerText = j;
+      document.getElementById('float-P').innerText = p;
+    }
+
+    function calculateMBTI() {
+      const e = getCheckedCount('E');
+      const i = getCheckedCount('I');
+      const s = getCheckedCount('S');
+      const n = getCheckedCount('N');
+      const t = getCheckedCount('T');
+      const f = getCheckedCount('F');
+      const j = getCheckedCount('J');
+      const p = getCheckedCount('P');
+
+      // Tie breaker logic: E>=I -> E, S>=N -> S, T>=F -> T, J>=P -> J
+      const dim1 = e >= i ? 'E' : 'I';
+      const dim2 = s >= n ? 'S' : 'N';
+      const dim3 = t >= f ? 'T' : 'F';
+      const dim4 = j >= p ? 'J' : 'P';
+
+      const mbtiCode = `${dim1}${dim2}${dim3}${dim4}`;
+
+      // Update Title & Nickname
+      document.getElementById('result-mbti-title').innerText = mbtiCode;
+      
+      const profile = mbtiProfiles[mbtiCode] || { nickname: "개성 넘치는 성향", traits: "다양한 매력을 지니고 계시네요!", studyTip: "자신의 방식대로 꾸준히 나가세요." };
+      document.getElementById('result-mbti-nickname').innerText = profile.nickname;
+      document.getElementById('type-traits').innerText = profile.traits;
+      document.getElementById('type-study-tip').innerText = profile.studyTip;
+
+      // Student info text
+      const grade = document.getElementById('grade').value.trim();
+      const classNum = document.getElementById('classNum').value.trim();
+      const studentNum = document.getElementById('studentNum').value.trim();
+      const name = document.getElementById('studentName').value.trim();
+
+      let infoStr = "";
+      if (grade || classNum || studentNum || name) {
+        infoStr = `[진단 대상자] ${grade ? grade + '학년 ' : ''}${classNum ? classNum + '반 ' : ''}${studentNum ? studentNum + '번 ' : ''}${name ? name : ''}`;
+      } else {
+        infoStr = `[진단 대상자] 미입력`;
+      }
+      document.getElementById('student-tag').innerText = infoStr;
+
+      // Update Chart Bars
+      document.getElementById('bar-score-E').innerText = e;
+      document.getElementById('bar-score-I').innerText = i;
+      document.getElementById('bar-score-S').innerText = s;
+      document.getElementById('bar-score-N').innerText = n;
+      document.getElementById('bar-score-T').innerText = t;
+      document.getElementById('bar-score-F').innerText = f;
+      document.getElementById('bar-score-J').innerText = j;
+      document.getElementById('bar-score-P').innerText = p;
+
+      // Calculate width percentage (max score is 7, handle divide by 0)
+      const ePct = Math.round((e / (e + i || 1)) * 100);
+      const iPct = 100 - ePct;
+      document.getElementById('bar-fill-E').style.width = `${ePct}%`;
+      document.getElementById('bar-fill-I').style.width = `${iPct}%`;
+
+      const sPct = Math.round((s / (s + n || 1)) * 100);
+      const nPct = 100 - sPct;
+      document.getElementById('bar-fill-S').style.width = `${sPct}%`;
+      document.getElementById('bar-fill-N').style.width = `${nPct}%`;
+
+      const tPct = Math.round((t / (t + f || 1)) * 100);
+      const fPct = 100 - tPct;
+      document.getElementById('bar-fill-T').style.width = `${tPct}%`;
+      document.getElementById('bar-fill-F').style.width = `${fPct}%`;
+
+      const jPct = Math.round((j / (j + p || 1)) * 100);
+      const pPct = 100 - jPct;
+      document.getElementById('bar-fill-J').style.width = `${jPct}%`;
+      document.getElementById('bar-fill-P').style.width = `${pPct}%`;
+
+      // Show Result Panel
+      const resSec = document.getElementById('result-section');
+      resSec.classList.remove('hidden');
+      resSec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllForm() {
+      if (confirm('모든 입력 항목을 초기화하시겠습니까?')) {
+        document.getElementById('mbtiForm').reset();
+        document.getElementById('result-section').classList.add('hidden');
+        updateLiveScores();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function copyResultSummary() {
+      const title = document.getElementById('result-mbti-title').innerText;
+      const nick = document.getElementById('result-mbti-nickname').innerText;
+      const tag = document.getElementById('student-tag').innerText;
+
+      const summaryText = `[간단하게 알아보는 나의 MBTI 결과]\n${tag}\n- 결과: ${title} (${nick})\n- 점수: E:${getCheckedCount('E')}/I:${getCheckedCount('I')} | S:${getCheckedCount('S')}/N:${getCheckedCount('N')} | T:${getCheckedCount('T')}/F:${getCheckedCount('F')} | J:${getCheckedCount('J')}/P:${getCheckedCount('P')}`;
+
+      // Executive copy using textarea fallback
+      const textArea = document.createElement("textarea");
+      textArea.value = summaryText;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        alert('MBTI 진단 결과가 클립보드에 복사되었습니다!');
+      } catch (err) {
+        alert('복사에 실패했습니다.');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // Initialize scores on page load
+    window.onload = function() {
+      updateLiveScores();
+    };
+  </script>
+</body>
+</html>
